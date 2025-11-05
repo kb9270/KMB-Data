@@ -7,28 +7,27 @@ interface AnimatedLogoProps {
 }
 
 export default function AnimatedLogo({ size = 200, showText = true, animate = true }: AnimatedLogoProps) {
-  const scale = size / 200;
-  
-  // Positions des nœuds formant un hexagone autour du texte
+  // Reproduction fidèle du logo de l'image
   const centerX = 100;
-  const centerY = 100;
-  const radius = 70;
+  const centerY = 90;
   
+  // Positions exactes des 5 nœuds principaux formant un pentagone
   const nodes = [
-    { x: centerX - 45, y: centerY - 55, size: 22, fill: false, color: "#1a2332" }, // top-left
-    { x: centerX + 20, y: centerY - 70, size: 20, fill: false, color: "#1a2332" }, // top
-    { x: centerX + 75, y: centerY - 15, size: 16, fill: false, color: "#38BDF8" }, // top-right (cyan ring)
-    { x: centerX + 70, y: centerY + 50, size: 22, fill: false, color: "#1a2332" }, // bottom-right
-    { x: centerX + 5, y: centerY + 75, size: 20, fill: false, color: "#1a2332" }, // bottom
-    { x: centerX - 50, y: centerY + 25, size: 16, fill: true, color: "#38BDF8" }, // bottom-left (filled cyan)
+    { x: centerX - 38, y: centerY - 45, size: 18, fill: false, color: "#1a2332", stroke: 7 }, // top-left (gros)
+    { x: centerX + 22, y: centerY - 58, size: 16, fill: false, color: "#1a2332", stroke: 6 }, // top (moyen)
+    { x: centerX + 68, y: centerY - 8, size: 13, fill: false, color: "#38BDF8", stroke: 5 }, // right (cyan ring)
+    { x: centerX + 60, y: centerY + 48, size: 18, fill: false, color: "#1a2332", stroke: 7 }, // bottom-right (gros)
+    { x: centerX, y: centerY + 65, size: 16, fill: false, color: "#1a2332", stroke: 6 }, // bottom (moyen)
+    { x: centerX - 43, y: centerY + 18, size: 13, fill: true, color: "#38BDF8", stroke: 0 }, // left (filled cyan)
   ];
 
+  // Lignes de connexion
   const lines = [
-    { from: 0, to: 1, color: "#1a2332", width: 4 }, // top-left to top
-    { from: 1, to: 5, color: "#38BDF8", width: 4 }, // top to bottom-left (cyan)
-    { from: 5, to: 4, color: "#38BDF8", width: 4 }, // bottom-left to bottom (cyan)
-    { from: 4, to: 3, color: "#1a2332", width: 4 }, // bottom to bottom-right
-    { from: 3, to: 0, color: "#1a2332", width: 4 }, // bottom-right to top-left
+    { from: 0, to: 1, color: "#1a2332", width: 5 },
+    { from: 1, to: 5, color: "#38BDF8", width: 5 },
+    { from: 5, to: 4, color: "#38BDF8", width: 5 },
+    { from: 4, to: 3, color: "#1a2332", width: 5 },
+    { from: 3, to: 0, color: "#1a2332", width: 5 },
   ];
 
   const nodeVariants = {
@@ -37,8 +36,8 @@ export default function AnimatedLogo({ size = 200, showText = true, animate = tr
       scale: 1,
       opacity: 1,
       transition: {
-        delay: i * 0.08,
-        duration: 0.4,
+        delay: i * 0.1,
+        duration: 0.6,
         ease: [0.34, 1.56, 0.64, 1]
       }
     })
@@ -51,50 +50,54 @@ export default function AnimatedLogo({ size = 200, showText = true, animate = tr
       opacity: 1,
       transition: {
         delay: 0.3 + i * 0.12,
-        duration: 0.6,
+        duration: 0.8,
         ease: "easeInOut"
       }
     })
   };
 
   const pulseVariants = {
-    animate: {
-      scale: [1, 1.15, 1],
-      opacity: [0.5, 0.8, 0.5],
+    animate: (i: number) => ({
+      scale: [1, 1.2, 1],
+      opacity: [0.6, 1, 0.6],
       transition: {
         duration: 2,
         repeat: Infinity,
-        ease: "easeInOut"
+        ease: "easeInOut",
+        delay: i * 0.3
       }
-    }
+    })
   };
 
   const textVariants = {
-    initial: { opacity: 0, y: 10 },
+    initial: { opacity: 0, y: 20, scale: 0.8 },
     animate: {
       opacity: 1,
       y: 0,
+      scale: 1,
       transition: {
-        delay: 1.2,
-        duration: 0.6
+        delay: 1.5,
+        duration: 0.8,
+        ease: "easeOut"
       }
     }
   };
 
   return (
-    <div style={{ width: size, height: size * 1.3 }}>
+    <div style={{ width: size, height: size * 1.4 }}>
       <svg
         width={size}
-        height={size * 1.3}
-        viewBox="0 0 200 260"
+        height={size * 1.4}
+        viewBox="0 0 200 280"
         fill="none"
         xmlns="http://www.w3.org/2000/svg"
         data-testid="logo-animated"
       >
         <defs>
-          <filter id="glow-cyan">
-            <feGaussianBlur stdDeviation="3" result="coloredBlur"/>
+          <filter id="glow-cyan-strong">
+            <feGaussianBlur stdDeviation="4" result="coloredBlur"/>
             <feMerge>
+              <feMergeNode in="coloredBlur"/>
               <feMergeNode in="coloredBlur"/>
               <feMergeNode in="SourceGraphic"/>
             </feMerge>
@@ -106,20 +109,25 @@ export default function AnimatedLogo({ size = 200, showText = true, animate = tr
               <feMergeNode in="SourceGraphic"/>
             </feMerge>
           </filter>
+          <linearGradient id="cyan-gradient" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stopColor="#60A5FA" />
+            <stop offset="100%" stopColor="#38BDF8" />
+          </linearGradient>
         </defs>
 
-        {/* Glow effects pour les nœuds cyan */}
+        {/* Glow effects pour les éléments cyan */}
         {animate && nodes.map((node, i) => node.color === "#38BDF8" && (
           <motion.circle
             key={`glow-${i}`}
             cx={node.x}
             cy={node.y}
-            r={node.size + 8}
+            r={node.size + 12}
             fill="#38BDF8"
-            opacity="0.2"
-            filter="url(#glow-cyan)"
+            opacity="0.3"
+            filter="url(#glow-cyan-strong)"
             variants={pulseVariants}
             animate="animate"
+            custom={i}
           />
         ))}
 
@@ -138,11 +146,11 @@ export default function AnimatedLogo({ size = 200, showText = true, animate = tr
             initial={animate ? "initial" : undefined}
             animate={animate ? "animate" : undefined}
             custom={i}
-            filter={line.color === "#38BDF8" ? "url(#glow-cyan)" : undefined}
+            filter={line.color === "#38BDF8" ? "url(#glow-cyan-strong)" : undefined}
           />
         ))}
 
-        {/* Nodes (circles) */}
+        {/* Nodes */}
         {nodes.map((node, i) => (
           <g key={`node-${i}`}>
             {node.fill ? (
@@ -150,12 +158,12 @@ export default function AnimatedLogo({ size = 200, showText = true, animate = tr
                 cx={node.x}
                 cy={node.y}
                 r={node.size}
-                fill={node.color}
+                fill="url(#cyan-gradient)"
                 variants={animate ? nodeVariants : undefined}
                 initial={animate ? "initial" : undefined}
                 animate={animate ? "animate" : undefined}
                 custom={i}
-                filter="url(#glow-cyan)"
+                filter="url(#glow-cyan-strong)"
               />
             ) : (
               <motion.circle
@@ -164,18 +172,18 @@ export default function AnimatedLogo({ size = 200, showText = true, animate = tr
                 r={node.size}
                 fill="white"
                 stroke={node.color}
-                strokeWidth={node.size * 0.25}
+                strokeWidth={node.stroke}
                 variants={animate ? nodeVariants : undefined}
                 initial={animate ? "initial" : undefined}
                 animate={animate ? "animate" : undefined}
                 custom={i}
-                filter={node.color === "#38BDF8" ? "url(#glow-cyan)" : undefined}
+                filter={node.color === "#38BDF8" ? "url(#glow-cyan-strong)" : "url(#glow-navy)"}
               />
             )}
           </g>
         ))}
 
-        {/* Text */}
+        {/* Text - KMB NEXUS */}
         {showText && (
           <motion.g
             variants={animate ? textVariants : undefined}
@@ -184,23 +192,24 @@ export default function AnimatedLogo({ size = 200, showText = true, animate = tr
           >
             <text
               x="100"
-              y="120"
+              y="185"
               textAnchor="middle"
-              fontSize="36"
+              fontSize="42"
               fontWeight="bold"
-              fill="#38BDF8"
-              letterSpacing="2"
+              fill="url(#cyan-gradient)"
+              letterSpacing="4"
+              filter="url(#glow-cyan-strong)"
             >
               KMB
             </text>
             <text
               x="100"
-              y="155"
+              y="230"
               textAnchor="middle"
-              fontSize="42"
+              fontSize="48"
               fontWeight="bold"
               fill="#1a2332"
-              letterSpacing="1"
+              letterSpacing="2"
             >
               NEXUS
             </text>

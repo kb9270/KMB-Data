@@ -9,10 +9,12 @@ import TestimonialsSection from "@/components/TestimonialsSection";
 import CTASection from "@/components/CTASection";
 import ContactSection from "@/components/ContactSection";
 import Footer from "@/components/Footer";
+import MouseFollower from "@/components/MouseFollower";
 
 export default function Home() {
   return (
     <div className="min-h-screen">
+      <MouseFollower />
       <Header />
       <main>
         <HeroSection />
