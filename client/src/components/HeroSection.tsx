@@ -1,6 +1,8 @@
 import { motion } from "framer-motion";
 import AnimatedLogo from "./AnimatedLogo";
 import NetworkBackground from "./NetworkBackground";
+import ConnectionsAnimation from "./ConnectionsAnimation";
+import PulsingNodes from "./PulsingNodes";
 
 export default function HeroSection() {
   const scrollToContact = () => {
@@ -13,34 +15,49 @@ export default function HeroSection() {
   return (
     <section className="relative min-h-screen flex flex-col items-center justify-center px-4 bg-gradient-to-br from-slate-50 via-white to-blue-50 overflow-hidden">
       <NetworkBackground />
+      <ConnectionsAnimation />
+      <PulsingNodes />
       
       <div className="relative z-10 flex flex-col items-center max-w-5xl mx-auto">
         <motion.div
           initial={{ opacity: 0, scale: 0.8, y: 30 }}
           animate={{ opacity: 1, scale: 1, y: 0 }}
           transition={{ duration: 0.8, ease: "easeOut" }}
-          className="mb-12"
+          className="mb-8"
         >
-          <AnimatedLogo size={180} showText={true} animate={true} />
+          <AnimatedLogo size={220} showText={true} animate={true} />
         </motion.div>
 
         <motion.h1
           initial={{ opacity: 0, y: 30 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ delay: 1.2, duration: 0.8 }}
+          transition={{ delay: 1.4, duration: 0.8 }}
           className="text-5xl md:text-7xl font-bold text-navy-900 mb-6 text-center"
           data-testid="text-hero-title"
         >
           Connectons les{" "}
-          <span className="text-transparent bg-clip-text bg-gradient-to-r from-cyan to-cyan-light">
+          <motion.span
+            className="text-transparent bg-clip-text bg-gradient-to-r from-cyan to-cyan-light inline-block"
+            animate={{
+              backgroundPosition: ['0% 50%', '100% 50%', '0% 50%'],
+            }}
+            transition={{
+              duration: 5,
+              repeat: Infinity,
+              ease: "linear"
+            }}
+            style={{
+              backgroundSize: '200% 200%'
+            }}
+          >
             idées
-          </span>
+          </motion.span>
         </motion.h1>
 
         <motion.p
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ delay: 1.5, duration: 0.8 }}
+          transition={{ delay: 1.7, duration: 0.8 }}
           className="text-xl md:text-2xl text-gray-700 mb-8 text-center max-w-3xl"
           data-testid="text-hero-tagline"
         >
@@ -51,36 +68,48 @@ export default function HeroSection() {
         <motion.div
           initial={{ opacity: 0, scale: 0.8 }}
           animate={{ opacity: 1, scale: 1 }}
-          transition={{ delay: 1.8, duration: 0.6 }}
+          transition={{ delay: 2, duration: 0.6 }}
           className="flex flex-col sm:flex-row gap-4"
         >
           <motion.button
             onClick={scrollToContact}
-            className="px-8 py-4 bg-cyan hover:bg-cyan-light text-white font-bold rounded-lg text-lg shadow-lg shadow-cyan/30 transition-all"
-            whileHover={{ scale: 1.05, boxShadow: "0 20px 40px rgba(56, 189, 248, 0.4)" }}
+            className="relative px-8 py-4 bg-cyan text-white font-bold rounded-lg text-lg overflow-hidden group"
+            whileHover={{ scale: 1.05 }}
             whileTap={{ scale: 0.95 }}
             data-testid="button-hero-cta"
           >
-            Démarrer un projet
+            <motion.div
+              className="absolute inset-0 bg-gradient-to-r from-cyan-light to-cyan"
+              initial={{ x: '-100%' }}
+              whileHover={{ x: 0 }}
+              transition={{ duration: 0.3 }}
+            />
+            <span className="relative z-10">Démarrer un projet</span>
           </motion.button>
           <motion.button
             onClick={() => {
               const element = document.getElementById('services');
               if (element) element.scrollIntoView({ behavior: 'smooth' });
             }}
-            className="px-8 py-4 bg-white hover:bg-gray-50 text-navy-900 font-bold rounded-lg text-lg border-2 border-navy-900 transition-all"
+            className="px-8 py-4 bg-white hover:bg-gray-50 text-navy-900 font-bold rounded-lg text-lg border-2 border-navy-900 transition-all relative overflow-hidden group"
             whileHover={{ scale: 1.05 }}
             whileTap={{ scale: 0.95 }}
             data-testid="button-hero-secondary"
           >
-            Découvrir nos services
+            <motion.div
+              className="absolute inset-0 opacity-0 group-hover:opacity-100"
+              style={{
+                background: 'radial-gradient(circle at center, rgba(56, 189, 248, 0.1) 0%, transparent 70%)'
+              }}
+            />
+            <span className="relative z-10">Découvrir nos services</span>
           </motion.button>
         </motion.div>
 
         <motion.div
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
-          transition={{ delay: 2.2, duration: 1 }}
+          transition={{ delay: 2.4, duration: 1 }}
           className="mt-20"
         >
           <motion.div
