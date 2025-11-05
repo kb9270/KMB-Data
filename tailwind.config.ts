@@ -11,6 +11,25 @@ export default {
         sm: ".1875rem", /* 3px */
       },
       colors: {
+        // Custom KMB Nexus colors
+        navy: {
+          50: '#f0f9ff',
+          100: '#e0f2fe',
+          200: '#bae6fd',
+          300: '#7dd3fc',
+          400: '#38bdf8',
+          500: '#0ea5e9',
+          600: '#0284c7',
+          700: '#0369a1',
+          800: '#075985',
+          900: '#1a2332',
+          950: '#0f172a',
+        },
+        cyan: {
+          DEFAULT: '#38BDF8',
+          light: '#60A5FA',
+          glow: '#7dd3fc',
+        },
         // Flat / base colors (regular buttons)
         background: "hsl(var(--background) / <alpha-value>)",
         foreground: "hsl(var(--foreground) / <alpha-value>)",

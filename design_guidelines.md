@@ -1,10 +1,11 @@
 # KMB Nexus Design Guidelines
 
 ## Design Approach
-**Selected Approach**: Reference-Based with modern SaaS/Tech aesthetic
-- Primary inspiration: Linear (clean typography, subtle animations), Stripe (simplicity, professional polish)
-- Supporting references: Modern tech company landing pages with emphasis on clarity and professionalism
-- Design philosophy: Clean, connected, professional with subtle sophistication
+**Selected Approach**: Network/Connection-focused Tech aesthetic with glowing effects
+- Primary inspiration: Network diagrams, node graphs, connection visualizations
+- Visual identity: Connected nodes (circles) with lines, representing "Nexus" (connections/links)
+- Color scheme: Deep navy blue (#1a2332, #0f172a) and bright cyan (#38BDF8, #60A5FA) with glow effects
+- Design philosophy: Professional, tech-forward, emphasizing interconnectedness and dynamic relationships
 
 ## Core Design Elements
 
